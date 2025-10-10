@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- C.	We first have an input field asking for the user’s name. Create a Promise that rejects if that input field is empty, and resolves after 7 seconds with the input, greeting the user with “good day, <name of user here>!” on the DOM.  -->
+    <input type="text" id="username" placeholder="Enter your name" />
+    <button onclick="greetUser()">Greet Me</button>
+    <p id="message"></p>
+    <script>
+      function asyncGreet(input) {
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            if (input === "") {
+              reject("Input field is empty!");
+            } else {
+              resolve(`Good day, ${input}!`);
+            }
+          }, 7000);
+        });
+      }
+
+      async function greetUser() {
+        const nameInput = document.getElementById("username").value.trim();
+        const message = document.getElementById("message");
+
+        console.log("Button clicked, waiting for async operation...");
+
+        try {
+          const result = await asyncGreet(nameInput);
+          message.textContent = result;
+          console.log("Async operation completed.");
+        } catch (error) {
+          message.textContent = error;
+        }
+      }
+    </script>
+  </body>
+</html>

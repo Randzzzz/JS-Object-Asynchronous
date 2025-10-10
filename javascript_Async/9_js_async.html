@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- I.	We first have an input field asking the user to input a number. Create a Promise that rejects if the inputted value is not between 1 and 10 and resolves by printing the string “Yes <number inputted> is between 1 and 10” on the DOM. If the user fails three times to give a number between 1 and 10, we’ll just print “You already failed three times, so no chances anymore”.  -->
+    <input type="number" id="numberInput" placeholder="Enter a number" />
+    <button onclick="processNumber()">Check Number</button>
+    <p id="message"></p>
+    <script>
+      let attempts = 3;
+
+      function asyncNumber(input) {
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            const num = Number(input);
+            if (input === "" || !Number.isInteger(num) || num < 1 || num > 10) {
+              reject("Input must be between 1 and 10!");
+            } else {
+              resolve(`Yes, ${num} is between 1 and 10.`);
+            }
+          }, 1);
+        });
+      }
+
+      async function processNumber() {
+        const numberInput = document.getElementById("numberInput").value.trim();
+        const message = document.getElementById("message");
+
+        console.log("Button clicked, waiting for async operation...");
+
+        if (attempts === 0) {
+          message.textContent =
+            "You already failed three times, so no chances anymore.";
+          return;
+        }
+
+        try {
+          const result = await asyncNumber(numberInput);
+          message.textContent = result;
+          console.log("Async operation completed.");
+          attempts = 3;
+        } catch (error) {
+          attempts--;
+          if (attempts > 0) {
+            message.textContent = `${error} You have ${attempts} attempts left.`;
+          } else {
+            message.textContent =
+              "You already failed three times, so no chances anymore.";
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
